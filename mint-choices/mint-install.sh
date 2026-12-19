@@ -35,6 +35,7 @@ apt_packages=(
 	chromium
 	ckb-next
 	duf
+	eza
 	feh
 	file-roller
 	fonts-font-awesome
@@ -75,7 +76,7 @@ apt_packages=(
 	samba
 	software-properties-common
 	speedtest-cli
-    sublime-text
+	sublime-text
 	suckless-tools
 	sxhkd
 	system-config-printer
@@ -127,7 +128,9 @@ download_deb() {
 
 install_deb() {
 	local file=$1
-	sudo apt-get install -y "$file"
+	# apt reads a local .deb as user _apt. mktemp -d is mode 0700, so _apt cannot enter it.
+	sudo chmod a+rX -- "$(dirname -- "$file")" "$file"
+	sudo apt-get install -y -- "$file"
 }
 
 github_json() {
@@ -138,8 +141,40 @@ github_json() {
 		"$url"
 }
 
+install_brave_keyring() {
+	# brave-browser and brave-origin depend on brave-keyring.
+	# That package is not in the Mint or Ubuntu archives.
+	local packages_gz=${work_dir}/brave-Packages.gz
+	local line ver file dest
+	printf 'Downloading the Brave keyring...\n'
+	curl -fL --retry 3 --retry-delay 2 -o "$packages_gz" \
+		'https://brave-browser-apt-release.s3.brave.com/dists/stable/main/binary-amd64/Packages.gz'
+	line=$(gzip -dc "$packages_gz" | awk '
+		/^Package: / {pkg=$2}
+		/^Version: / {ver=$2}
+		/^Filename: / {file=$2}
+		/^$/ {
+			if (pkg=="brave-keyring" && file!="") print ver "\t" file
+			pkg=ver=file=""
+		}
+		END {
+			if (pkg=="brave-keyring" && file!="") print ver "\t" file
+		}
+	' | sort -V | tail -n 1)
+	if [[ -z "$line" ]]; then
+		printf 'could not find the brave-keyring package\n' >&2
+		exit 1
+	fi
+	ver=${line%%$'\t'*}
+	file=${line#*$'\t'}
+	dest=${work_dir}/brave-keyring_${ver}.deb
+	download_deb "https://brave-browser-apt-release.s3.brave.com/${file}" "$dest"
+	install_deb "$dest"
+}
+
 choose_brave() {
 	local releases_json browser_url origin_url browser_name origin_name choice
+	install_brave_keyring
 	printf 'Looking up the latest stable Brave .deb files...\n'
 	releases_json=$(github_json 'https://api.github.com/repos/brave/brave-browser/releases?per_page=40')
 	need_command python3
@@ -287,8 +322,12 @@ accept_mscorefonts_eula
 apt_install "${preinstall_packages[@]}"
 sudo apt-get update
 apt_install "${apt_packages[@]}"
-#script_dir=$(CDPATH='' cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
-#"${script_dir}/install-sublime-text.sh"
+# sublime-text in apt_packages is Mint's import package. Sublime's own repo is not used.
+# To use that way instead, delete sublime-text from apt_packages and uncomment both lines.
+# install-sublime-text.sh downloads the stable amd64 .deb first. If that fails, it adds
+# https://download.sublimetext.com/ apt/stable/ and installs sublime-text from that repo.
+# script_dir=$(CDPATH='' cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+# "${script_dir}/install-sublime-text.sh"
 choose_brave
 install_vscode
 install_zed

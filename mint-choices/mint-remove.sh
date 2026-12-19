@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# mint-to-do section I. Remove only the packages listed there.
+# mint-to-do section I, plus the Rhythmbox plugins that depend on rhythmbox.
 set -euo pipefail
 
 packages=(
@@ -11,6 +11,8 @@ packages=(
 	gnome-calendar
 	rhythmbox
 	rhythmbox-data
+	rhythmbox-plugins
+	rhythmbox-plugin-tray-icon
 )
 
 export DEBIAN_FRONTEND=noninteractive
