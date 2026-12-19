@@ -1,0 +1,156 @@
+I. Packages remove
+i am typing ones that are going to be removed:
+transmission-gtk	
+transmission-common	
+transmission-qt
+transmission-cli
+hexchat
+gnome-calendar
+rhythmbox
+rhythmbox-data
+
+
+------------------
+II. Preinstalling tools and utilities
+alacritty
+apt-file
+apt-transport-https
+arandr
+autorandr
+build-esential
+cur
+dconf-editor
+dex
+fastfetch
+git
+wget
+xfce4-terminal
+
+
+
+------------------
+
+III. Packages install - packages that gets installed:
+A.Apt
+acpi
+alacritty
+apt-file
+apt-transport-https
+arandr
+autorandr
+batcat
+btop
+build-esential
+catfish
+chromium
+ckb-next
+duf
+feh
+file-roller
+fonts-font-awesome
+fonts-hack
+fonts-noto
+fonts-roboto
+ubuntu-restricted-extras
+ttf-mscorefonts-installer
+gettext
+gimp
+gpg
+grub2-theme-mint
+hardinfo
+hw-probe
+hwinfo
+inkscape
+libfontconfig1-dev
+libfreetype6-dev
+libimlib2-dev
+libx11-dev
+libxft-dev
+libxinerama-dev
+lolcat
+lollypop
+meld
+most
+numlockx
+nwg-look
+pavucontrol
+picom
+playerctl
+pylint
+qbittorrent
+ripgrep
+rofi
+rxvt-unicode
+samba
+software-properties-common
+speedtest-cli
+sublime-text
+suckless-tools
+sxhkd
+system-config-printer
+thunar
+thunar-archive-plugin
+thunar-volman
+--------------------------------------
+
+IV. Buy donwloading latest .deb files and install them:
+
+A. brave-browser/brave-origin: https://github.com/brave/brave-browser/releases
+
+for brave-browser and brave-origin write a fnction that will find latest stable release of both and ask me which one to download and install by me typin 1 or 2 and pressing enter
+
+B. vs-code: https://code.visualstudio.com/thank-you?dv=linux64_deb&build=stable or https://packages.microsoft.com/repos/code/pool/main/c/code/code_1.151.1-1797643246_amd64.deb
+
+for vs-code check that link which is latest realease of stable download it and install it - same kind of function but noneedfor choosing option since only one can be installed latest stable, you choose which of those links is better to use and use the other as a backfail option only
+
+V. NON DEB Installs
+
+A. zed-editor: 
+curl -f https://zed.dev/install.sh | sh
+
+for zed editor run command to install zed editor
+
+B. Sparklines for your shell
+mkdir -p ~/.local/bin
+curl -fsSL https://raw.githubusercontent.com/holman/spark/master/spark -o ~/.local/bin/spark
+chmod +x ~/.local/bin/spark
+check if ~/.local/bin is in PATH if not add it automaticly and print sparklines installed successfully please logou and log back in or restart your terminal!
+------------------------------------
+C. Hblock
+curl -o /tmp/hblock 'https://raw.githubusercontent.com/hectorm/hblock/<VERSION>/hblock'
+echo '<SHA256>  /tmp/hblock' | shasum -c      # verify, copy this line from the README
+sudo mv /tmp/hblock /usr/local/bin/hblock
+sudo chown 0:0 /usr/local/bin/hblock
+sudo chmod 755 /usr/local/bin/hblock
+sudo cp /etc/hosts /etc/hosts.bak   # back up first
+hblock                              # downloads blocklists, rewrites /etc/hosts
+
+------------------------------------
+
+V. Flatpak
+just make sure flatpak is installed nad flathub is completly enabled to be used from terminal and software center
+-----------------------------------
+VI. Snap
+No snap installed or activated mint block stays as is
+-----------------------------------
+
+VII. Icons
+A. Papirus-icon theme
+
+B. Neo-candy-icon-theme
+
+------------------------------------
+VIII. Themes
+A. 
+
+-----------------------------------
+IX. Fonts
+fonts-font-awesome
+fonts-hack
+fonts-noto
+fonts-roboto
+fonts-inter
+ubuntu-restricted-extras
+ttf-mscorefonts-installer
+
+
